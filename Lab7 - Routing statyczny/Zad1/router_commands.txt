@@ -1,0 +1,36 @@
+Router>en
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#int f0/0
+Router(config-if)#ip add 192.168.0.126 255.255.255.128
+Router(config-if)#no shutdown
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface FastEthernet0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+
+Router(config-if)#desc
+Router(config-if)#description ## to SW2 ##
+Router(config-if)#int f0/1
+
+Router(config-if)#ip add 192.168.0.254 255.255.255.128
+Router(config-if)#no shutdown
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface FastEthernet0/1, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to up
+
+Router(config-if)#desc
+Router(config-if)#description ## to SW1 ##
+Router(config-if)#do wr
+Building configuration...
+[OK]
+Router(config-if)#
+Router(config-if)#exit
+Router(config)#do sh ip int br
+Interface              IP-Address      OK? Method Status                Protocol 
+FastEthernet0/0        192.168.0.126   YES manual up                    up 
+FastEthernet0/1        192.168.0.254   YES manual up                    up
+Router(config)#

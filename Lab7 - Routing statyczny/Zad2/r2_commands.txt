@@ -1,0 +1,52 @@
+
+Router>enable
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#hostname R2
+R2(config)#do sh ip int br
+Interface              IP-Address      OK? Method Status                Protocol 
+FastEthernet0/0        unassigned      YES unset  administratively down down 
+FastEthernet0/1        unassigned      YES unset  administratively down down 
+FastEthernet1/0        unassigned      YES unset  administratively down down
+R2(config)#int f1/0
+R2(config-if)#ip add
+R2(config-if)#ip address 10.0.0.2 255.255.255.252
+R2(config-if)#no shutdown
+
+R2(config-if)#
+%LINK-5-CHANGED: Interface FastEthernet1/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to up
+
+R2(config-if)#do wr
+Building configuration...
+[OK]
+R2(config-if)#exit
+R2(config)#int f0/0
+R2(config-if)#ip add
+R2(config-if)#ip address 172.16.0.254 255.255.255.0
+R2(config-if)#no shu
+R2(config-if)#no shutdown 
+
+R2(config-if)#
+%LINK-5-CHANGED: Interface FastEthernet0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+
+R2(config-if)#do wr
+Building configuration...
+[OK]
+R2(config-if)#
+R2(config)#ip dhcp excluded-address 172.16.0.254
+R2(config)#ip dhcp excluded-address 172.16.0.1 172.16.0.10
+R2(config)#ip dhcp excluded-address 172.16.0.1 172.16.0.10
+R2(config)#ip dhcp pool LAN3
+R2(dhcp-config)#def
+R2(dhcp-config)#default-router 172.16.0.254
+R2(dhcp-config)#ne
+R2(dhcp-config)#network 172.16.0.0 255.255.255.0
+R2(dhcp-config)#exit
+R2(config)#do wr
+Building configuration...
+[OK]
+R2(config)#
