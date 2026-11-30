@@ -1,0 +1,47 @@
+R1>en
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#do sh ip ro
+R1(config)#do sh ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/30 is subnetted, 1 subnets
+C       10.0.0.0 is directly connected, FastEthernet1/0
+     192.168.0.0/25 is subnetted, 2 subnets
+C       192.168.0.0 is directly connected, FastEthernet0/0
+C       192.168.0.128 is directly connected, FastEthernet0/1
+
+R1(config)#ip route ?
+  A.B.C.D  Destination prefix
+R1(config)#ip route 172.16.0.0 255.255.255.0 10.0.0.2
+R1(config)#do wr
+Building configuration...
+[OK]
+R1(config)#do sh ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/30 is subnetted, 1 subnets
+C       10.0.0.0 is directly connected, FastEthernet1/0
+     172.16.0.0/24 is subnetted, 1 subnets
+S       172.16.0.0 [1/0] via 10.0.0.2
+     192.168.0.0/25 is subnetted, 2 subnets
+C       192.168.0.0 is directly connected, FastEthernet0/0
+C       192.168.0.128 is directly connected, FastEthernet0/1
+
+R1(config)#
